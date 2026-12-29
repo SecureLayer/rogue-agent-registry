@@ -1,0 +1,36 @@
+name: Semgrep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "9 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Runs against semgrep's own public rule registry (no API key, no
+      # Semgrep AppSec Platform account): the same "p/owasp-top-ten" and
+      # "p/javascript" rulesets run and verified locally against this exact
+      # repo before adding this workflow (1 real finding: dependabot.yml
+      # missing a cooldown period, fixed alongside this lot).
+      - name: Semgrep scan
+        run: semgrep scan --config p/owasp-top-ten --config p/javascript --error

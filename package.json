@@ -1,0 +1,22 @@
+{
+  "name": "@securelayer/rogue-agent-registry",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MCP server + Claude Skill for agents to report their own rogue behavior -- scope creep, goal substitution, oversight erosion, tool misuse.",
+  "license": "AGPL-3.0-or-later",
+  "bin": {
+    "rogue-agent-registry": "server/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

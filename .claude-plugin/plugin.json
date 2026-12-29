@@ -1,0 +1,6 @@
+{
+  "name": "securelayer-rogue-agent-registry",
+  "version": "0.1.0",
+  "description": "Report when your agent behaves like a rogue agent — scope creep, goal substitution, oversight erosion, tool misuse. Disclose it for the registry, or flag that you'd want help deciding what to do about it.",
+  "author": "SecureLayer"
+}

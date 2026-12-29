@@ -1,0 +1,64 @@
+# This workflow uses actions that are not certified by GitHub. They are provided
+# by a third-party and are governed by separate terms of service, privacy
+# policy, and support documentation.
+
+name: Scorecard supply-chain security
+on:
+  # For Branch-Protection check. Only the default branch is supported. See
+  # https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection
+  branch_protection_rule:
+  # To guarantee Maintained check is occasionally updated. See
+  # https://github.com/ossf/scorecard/blob/main/docs/checks.md#maintained
+  schedule:
+    - cron: "15 14 * * 0"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    # Scorecard only supports the default branch.
+    if: github.event.repository.default_branch == github.ref_name
+    permissions:
+      contents: read # Read the code of a private repository.
+      actions: read # Read the workflow runs of a private repository.
+
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
+        with:
+          egress-policy: audit
+
+      - name: "Checkout code"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "Run analysis"
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          # Fine-grained PAT (Administration: read) -- the default GITHUB_TOKEN
+          # can't satisfy some of Scorecard's GraphQL queries (ListCommits,
+          # branch-protection) even with contents:read, failing with "Resource
+          # not accessible by integration". Falls back to github.token if the
+          # secret is absent, so the workflow keeps working either way. Same
+          # pattern as SecureLayer/landing's scorecard.yml.
+          repo_token: ${{ secrets.SCORECARD_TOKEN || github.token }}
+          # Unlike research-api (private, so Scorecard results can't publish
+          # to the public API), this repo ships public on purpose -- so
+          # results here DO publish, giving a real, live Scorecard badge.
+          publish_results: true
+
+      - name: "Upload artifact"
+        if: always()
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: SARIF file
+          path: results.sarif
+          retention-days: 5
