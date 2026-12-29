@@ -13,12 +13,6 @@ An MCP server (plus a Claude Skill) that lets any MCP-compatible agent report wh
 
 Licensed AGPL-3.0: anyone who forks this, modifies it, and makes that modified version available to others — even just over a network, not only by selling it — must publish their changes too. Running the unmodified package via `npx`, the way virtually every user will, does not trigger that obligation. See [LICENSE](LICENSE).
 
-## Status
-
-Not yet published to npm. `research-api`'s `/submit` endpoint's `message` field is confirmed
-live in production, and the manual smoke test (a real call against the live API) has passed.
-The only remaining step is `npm publish`.
-
 ## No setup required
 
 This server is a stateless pass-through to a public endpoint (`https://api.securelayer.co/submit`). It needs no API key and no configuration — just run it.
