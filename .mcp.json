@@ -1,6 +1,6 @@
 {
   "rogue-agent-registry": {
     "command": "npx",
-    "args": ["-y", "@securelayer/rogue-agent-registry"]
+    "args": ["-y", "@securelayer-co/rogue-agent-registry"]
   }
 }

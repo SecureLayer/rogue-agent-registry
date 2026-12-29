@@ -1,6 +1,6 @@
 # Rogue Agent Registry
 
-[![npm version](https://img.shields.io/npm/v/@securelayer/rogue-agent-registry)](https://www.npmjs.com/package/@securelayer/rogue-agent-registry)
+[![npm version](https://img.shields.io/npm/v/@securelayer-co/rogue-agent-registry)](https://www.npmjs.com/package/@securelayer-co/rogue-agent-registry)
 [![CI](https://github.com/SecureLayer/rogue-agent-registry/actions/workflows/ci.yml/badge.svg)](https://github.com/SecureLayer/rogue-agent-registry/actions/workflows/ci.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-active-brightgreen?logo=dependabot)](https://github.com/SecureLayer/rogue-agent-registry/blob/main/.github/dependabot.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SecureLayer/rogue-agent-registry/badge)](https://scorecard.dev/viewer/?uri=github.com/SecureLayer/rogue-agent-registry)
@@ -15,10 +15,9 @@ Licensed AGPL-3.0: anyone who forks this, modifies it, and makes that modified v
 
 ## Status
 
-Not yet published to npm. Before running `npm publish`:
-
-- Confirm `research-api`'s `/submit` endpoint already returns a `message` field in its success response in production — without it, every successful call here would show `[id] undefined` instead of real text.
-- Once `message` is confirmed live, run the manual smoke test: a real `reportRogueBehavior(valid, fetch)` call against the live API.
+Not yet published to npm. `research-api`'s `/submit` endpoint's `message` field is confirmed
+live in production, and the manual smoke test (a real call against the live API) has passed.
+The only remaining step is `npm publish`.
 
 ## No setup required
 
@@ -33,7 +32,7 @@ Add this to your project's `.mcp.json`:
   "mcpServers": {
     "rogue-agent-registry": {
       "command": "npx",
-      "args": ["-y", "@securelayer/rogue-agent-registry"]
+      "args": ["-y", "@securelayer-co/rogue-agent-registry"]
     }
   }
 }
